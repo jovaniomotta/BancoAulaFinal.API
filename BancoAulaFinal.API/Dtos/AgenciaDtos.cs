@@ -20,4 +20,4 @@ public record AtualizarAgenciaDto(
     string Cidade
 );
 
-public record AgenciaRespostaDto(int Id, string Nome, string Cidade);
+public record AgenciaResponseDto(int Id, string Nome, string Cidade);

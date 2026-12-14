@@ -34,6 +34,6 @@ public record ContaDetalheDto(
     TipoConta Tipo,
     decimal Saldo,
     bool Ativa,
-    ClienteRespostaDto Cliente,
-    AgenciaRespostaDto Agencia
+    ClienteResponseDto Cliente,
+    AgenciaResponseDto Agencia
 );

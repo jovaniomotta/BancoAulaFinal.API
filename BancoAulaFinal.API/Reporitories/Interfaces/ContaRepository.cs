@@ -6,11 +6,11 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BancoAulaFinal.API.Repositories;
 
-public class ContaRepositorio : IContaRepository
+public class ContaRepository : IContaRepository
 {
     private readonly BancoContext _context;
 
-    public ContaRepositorio(BancoContext context) => _context = context;
+    public ContaRepository(BancoContext context) => _context = context;
 
     public async Task<IEnumerable<Conta>> ListarComFiltrosAsync(int? clienteId, int? agenciaId, TipoConta? tipo, bool? ativa)
     {
