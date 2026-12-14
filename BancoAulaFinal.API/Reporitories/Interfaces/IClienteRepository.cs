@@ -1,5 +1,3 @@
-using System.Collections.Generic;
-using System.Threading.Tasks;
 using BancoAulaFinal.API.Models.Entidades;
 
 namespace BancoAulaFinal.API.Repositories.Interfaces;
