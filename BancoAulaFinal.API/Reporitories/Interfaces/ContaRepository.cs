@@ -51,4 +51,7 @@ public class ContaRepository : IContaRepository
         _context.Contas.Update(conta);
         await _context.SaveChangesAsync();
     }
+    public async Task<Conta?> BuscarPorIdParaMovimentacaoAsync(int id) =>
+    await _context.Contas.FirstOrDefaultAsync(c => c.Id == id);
+
 }
