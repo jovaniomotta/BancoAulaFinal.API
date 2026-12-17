@@ -33,8 +33,8 @@ public class ContaRepository : IContaRepository
 
     public async Task<Conta?> BuscarPorIdParaEncerramentoAsync(int id) =>
         await _context.Contas
-            .Include(c => c.Emprestimos)
-            .Include(c => c.Cartoes)
+            /*.Include(c => c.Emprestimos)*/
+            /*.Include(c => c.Cartoes)*/
             .FirstOrDefaultAsync(c => c.Id == id);
 
     public async Task<bool> VerificarNumeroExisteAsync(string numero) =>

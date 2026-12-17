@@ -21,8 +21,8 @@ public class ClienteRepository : IClienteRepository
         await _context.Clientes.AsNoTracking().FirstOrDefaultAsync(c => c.Cpf == cpf);
 
     public async Task<bool> VerificarVinculosAsync(int id) =>
-        await _context.Contas.AnyAsync(c => c.ClienteId == id) ||
-        await _context.Emprestimos.AnyAsync(e => e.ClienteId == id);
+        await _context.Contas.AnyAsync(c => c.ClienteId == id) ;
+       /* || await _context.Emprestimos.AnyAsync(e => e.ClienteId == id);*/
 
     public async Task CadastrarAsync(Cliente cliente)
     {
