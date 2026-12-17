@@ -15,7 +15,7 @@ public class Conta
 
     public Cliente Cliente { get; set; } = null!;
     public Agencia Agencia { get; set; } = null!;
-    //public ICollection<Transacao> Transacoes { get; set; } = new List<Transacao>();
+    public ICollection<Transacao> Transacoes { get; set; } = new List<Transacao>();
     //public ICollection<Emprestimo> Emprestimos { get; set; } = new List<Emprestimo>();
    //public ICollection<Cartao> Cartoes { get; set; } = new List<Cartao>();
 }

@@ -10,10 +10,11 @@ public class BancoContext : DbContext
     public DbSet<Cliente> Clientes => Set<Cliente>();
     public DbSet<Conta> Contas => Set<Conta>();
     public DbSet<Agencia> Agencias => Set<Agencia>();
+    public DbSet<Transacao> Transacoes => Set<Transacao>();
 
     protected override void OnModelCreating(ModelBuilder mb)
     {
-        // Restrições de unicidade (RF01)
+    
         mb.Entity<Cliente>()
             .HasIndex(c => c.Cpf)
             .IsUnique();
@@ -22,14 +23,16 @@ public class BancoContext : DbContext
             .HasIndex(c => c.Numero)
             .IsUnique();
 
-        // Precisão monetária decimal(12,2) (RF01 e RNF01)
         mb.Entity<Conta>()
             .Property(c => c.Saldo)
             .HasPrecision(12, 2);
 
-        // Enum armazenado como texto no banco (RF01)
         mb.Entity<Conta>()
             .Property(c => c.Tipo)
             .HasConversion<string>();
+
+         mb.Entity<Transacao>().Property(t => t.Valor).HasPrecision(12, 2);
+
+        mb.Entity<Transacao>().Property(t => t.Tipo).HasConversion<string>();   
     }
 }
