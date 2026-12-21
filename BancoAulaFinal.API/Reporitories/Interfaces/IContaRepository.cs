@@ -11,4 +11,6 @@ public interface IContaRepository
     Task<bool> VerificarNumeroExisteAsync(string numero);
     Task CadastrarAsync(Conta conta);
     Task AtualizarAsync(Conta conta);
+    Task<Conta?> BuscarPorIdParaMovimentacaoAsync(int id);
+
 }

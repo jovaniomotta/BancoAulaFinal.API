@@ -10,8 +10,13 @@ namespace BancoAulaFinal.API.Controllers;
 public class ContasController : ControllerBase
 {
     private readonly IContaService _service;
+    private readonly IOperacaoBancariaService _operacaoService;
 
-    public ContasController(IContaService service) => _service = service;
+    public ContasController(IContaService service, IOperacaoBancariaService operacaoService)
+    {
+        _service = service;
+        _operacaoService = operacaoService;
+    }
 
     [HttpGet]
     [ProducesResponseType(typeof(IEnumerable<ContaResumoDto>), StatusCodes.Status200OK)]
@@ -53,5 +58,40 @@ public class ContasController : ControllerBase
     {
         await _service.EncerrarContaAsync(id);
         return NoContent();
+    }
+
+    [HttpPost("{id:int}/depositos")]
+    [ProducesResponseType(typeof(TransacaoResponseDto), StatusCodes.Status201Created)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status422UnprocessableEntity)]
+    public async Task<IActionResult> Depositar(int id, [FromBody] MovimentacaoContaDto dto)
+    {
+        var transacao = await _operacaoService.DepositarAsync(id, dto);
+        return CreatedAtAction(nameof(ConsultarExtrato), new { id }, transacao);
+    }
+
+    [HttpPost("{id:int}/saques")]
+    [ProducesResponseType(typeof(TransacaoResponseDto), StatusCodes.Status201Created)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status422UnprocessableEntity)]
+    public async Task<IActionResult> Sacar(int id, [FromBody] MovimentacaoContaDto dto)
+    {
+        var transacao = await _operacaoService.SacarAsync(id, dto);
+        return CreatedAtAction(nameof(ConsultarExtrato), new { id }, transacao);
+    }
+
+    [HttpGet("{id:int}/extrato")]
+    [ProducesResponseType(typeof(ExtratoResponseDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> ConsultarExtrato(
+        int id,
+        [FromQuery] DateTime? de,
+        [FromQuery] DateTime? ate,
+        [FromQuery] TipoTransacao? tipo)
+    {
+        var extrato = await _operacaoService.ConsultarExtratoAsync(id, de, ate, tipo);
+        return Ok(extrato);
     }
 }

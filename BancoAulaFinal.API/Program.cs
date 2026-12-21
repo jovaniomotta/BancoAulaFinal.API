@@ -17,13 +17,15 @@ builder.Services.AddDbContext<BancoContext>(options =>
 builder.Services.AddScoped<IClienteRepository, ClienteRepository>();
 builder.Services.AddScoped<IContaRepository, ContaRepository>();
 builder.Services.AddScoped<IAgenciaRepository, AgenciaRepository>();
+builder.Services.AddScoped<ITransacaoRepository, TransacaoRepository>();
 
 //  Services
 builder.Services.AddScoped<IClienteService, ClienteService>();
 builder.Services.AddScoped<IContaService, ContaService>();
 builder.Services.AddScoped<IAgenciaService, AgenciaService>();
+builder.Services.AddScoped<IOperacaoBancariaService, OperacaoBancariaService>();
 
-// Controllers + Enums serializados como texto (ex: "Corrente", "Poupanca")
+// Controllers + Enums 
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
         options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
@@ -33,7 +35,7 @@ builder.Services.AddOpenApi();
 
 var app = builder.Build();
 
-// Middleware Global de Tratamento de Exceções (sempre antes dos controllers)
+// Middleware Global de Tratamento de Exceções
 app.UseMiddleware<ExceptionMiddleware>();
 
 // Pipeline HTTP + Swagger UI
