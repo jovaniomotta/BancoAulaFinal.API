@@ -80,8 +80,8 @@ public class ContaService : IContaService
         if (conta.Saldo != 0m)
             throw new ArgumentException("Não é possível encerrar uma conta com saldo diferente de zero.");
 
-       // if (conta.Emprestimos.Any(e => e.Status == StatusEmprestimo.Aprovado))
-           // throw new ArgumentException("Não é possível encerrar uma conta com empréstimo aprovado em aberto.");
+        if (conta.Emprestimos.Any(e => e.Status == StatusEmprestimo.Aprovado))
+            throw new ArgumentException("Não é possível encerrar uma conta com empréstimo aprovado em aberto.");
 
        // if (conta.Cartoes.Any(c => c.Status == StatusCartao.Ativo))
            // throw new ArgumentException("Não é possível encerrar uma conta com cartão ativo vinculado.");

@@ -11,5 +11,5 @@ public class Cliente
     public string Cidade { get; set; } = string.Empty;
 
     public ICollection<Conta> Contas { get; set; } = new List<Conta>();
-   // public ICollection<Emprestimo> Emprestimos { get; set; } = new List<Emprestimo>();
+    public ICollection<Emprestimo> Emprestimos { get; set; } = new List<Emprestimo>();
 }

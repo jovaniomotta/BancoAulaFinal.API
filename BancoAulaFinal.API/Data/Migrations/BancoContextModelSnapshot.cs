@@ -116,6 +116,85 @@ namespace BancoAulaFinal.API.Data.Migrations
                     b.ToTable("Contas");
                 });
 
+            modelBuilder.Entity("BancoAulaFinal.API.Models.Entidades.Emprestimo", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ClienteId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ContaId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("DataSolicitacao")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("MotivoRecusa")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("QuantidadeParcelas")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("TaxaJurosMensal")
+                        .HasPrecision(5, 4)
+                        .HasColumnType("decimal(5,4)");
+
+                    b.Property<decimal>("ValorSolicitado")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("decimal(12,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClienteId");
+
+                    b.HasIndex("ContaId");
+
+                    b.ToTable("Emprestimos");
+                });
+
+            modelBuilder.Entity("BancoAulaFinal.API.Models.Entidades.Parcela", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime?>("DataPagamento")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("DataVencimento")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("EmprestimoId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Numero")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("Valor")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("decimal(12,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EmprestimoId");
+
+                    b.ToTable("Parcelas");
+                });
+
             modelBuilder.Entity("BancoAulaFinal.API.Models.Entidades.Transacao", b =>
                 {
                     b.Property<int>("Id")
@@ -168,6 +247,36 @@ namespace BancoAulaFinal.API.Data.Migrations
                     b.Navigation("Cliente");
                 });
 
+            modelBuilder.Entity("BancoAulaFinal.API.Models.Entidades.Emprestimo", b =>
+                {
+                    b.HasOne("BancoAulaFinal.API.Models.Entidades.Cliente", "Cliente")
+                        .WithMany("Emprestimos")
+                        .HasForeignKey("ClienteId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("BancoAulaFinal.API.Models.Entidades.Conta", "Conta")
+                        .WithMany("Emprestimos")
+                        .HasForeignKey("ContaId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Cliente");
+
+                    b.Navigation("Conta");
+                });
+
+            modelBuilder.Entity("BancoAulaFinal.API.Models.Entidades.Parcela", b =>
+                {
+                    b.HasOne("BancoAulaFinal.API.Models.Entidades.Emprestimo", "Emprestimo")
+                        .WithMany("Parcelas")
+                        .HasForeignKey("EmprestimoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Emprestimo");
+                });
+
             modelBuilder.Entity("BancoAulaFinal.API.Models.Entidades.Transacao", b =>
                 {
                     b.HasOne("BancoAulaFinal.API.Models.Entidades.Conta", "Conta")
@@ -187,11 +296,20 @@ namespace BancoAulaFinal.API.Data.Migrations
             modelBuilder.Entity("BancoAulaFinal.API.Models.Entidades.Cliente", b =>
                 {
                     b.Navigation("Contas");
+
+                    b.Navigation("Emprestimos");
                 });
 
             modelBuilder.Entity("BancoAulaFinal.API.Models.Entidades.Conta", b =>
                 {
+                    b.Navigation("Emprestimos");
+
                     b.Navigation("Transacoes");
+                });
+
+            modelBuilder.Entity("BancoAulaFinal.API.Models.Entidades.Emprestimo", b =>
+                {
+                    b.Navigation("Parcelas");
                 });
 #pragma warning restore 612, 618
         }
